@@ -1,6 +1,6 @@
 # Beglin Woods Architects: website redesign
 
-A redesign of [beglinwoods.com](https://www.beglinwoods.com), the website of a Nairobi architecture practice founded in 1991. It was made as a CAT exercise: find a website that is poorly maintained and improve it.
+A proposed redesign of [beglinwoods.com](https://www.beglinwoods.com), the website of Beglin Woods Architects, a Nairobi architecture practice founded in 1991. Prepared by DevApex Technologies.
 
 **Full before-and-after audit, with Lighthouse reports: [docs/AUDIT.md](docs/AUDIT.md)**
 
@@ -104,4 +104,4 @@ public/images/         photography (projects/<slug>/, directors/)
 
 ## Content and credits
 
-All text, project photography, portraits and contact details belong to Beglin Woods Architects Kenya Ltd and are taken from their current public website. They are used here only for this academic redesign exercise. The news posts are short summaries written for this exercise, with links to the original articles. This is not the firm's official website.
+All text, project photography, portraits and contact details belong to Beglin Woods Architects Kenya Ltd and are taken from their current public website. They are used here only to show the proposed redesign to the firm. The news posts are short summaries with links to the original articles. This is a concept, not the firm's official website.
