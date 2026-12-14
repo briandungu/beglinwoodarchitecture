@@ -1,0 +1,154 @@
+@import "tailwindcss";
+@import "lenis/dist/lenis.css";
+
+@theme {
+  --color-paper: #f3efe8;
+  --color-sand: #e7dfd2;
+  --color-ink: #151412;
+  --color-stone: #635d55;
+  --color-clay: #b4683a;
+  --color-clay-deep: #8e4d27;
+  --color-clay-light: #cf8456;
+
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-fraunces), ui-serif, Georgia, serif;
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+
+  --animate-marquee: marquee 38s linear infinite;
+  @keyframes marquee {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(-50%);
+    }
+  }
+}
+
+html {
+  scroll-padding-top: 72px;
+  background: var(--color-paper);
+  color: var(--color-ink);
+}
+
+body {
+  overflow-x: clip;
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: var(--color-clay);
+  color: var(--color-paper);
+}
+
+/* Fine film grain over the whole page for a printed, editorial feel */
+.grain::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  pointer-events: none;
+  opacity: 0.05;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+
+/* Hero entrance, in CSS so it runs before hydration. Waits for the intro curtain when it plays. */
+@keyframes hero-rise {
+  from {
+    transform: translateY(110%);
+  }
+}
+@keyframes hero-fade {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+}
+.hero-rise,
+.hero-fade {
+  animation: hero-rise 1.2s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation-delay: calc(var(--d, 0s) + var(--intro-delay, 0s));
+}
+.hero-fade {
+  animation-name: hero-fade;
+  animation-duration: 1s;
+}
+.bw-intro-delay {
+  --intro-delay: 1.75s;
+}
+
+/* Preloader only shows when the inline intro script flagged this visit. */
+[data-preloader] {
+  display: none;
+}
+.bw-intro [data-preloader] {
+  display: flex;
+}
+
+/* Long-form text for news articles (rendered from Markdown) */
+.article {
+  font-size: 1.125rem;
+  line-height: 1.75;
+  color: color-mix(in oklab, var(--color-ink) 85%, transparent);
+}
+.article > * + * {
+  margin-top: 1.25em;
+}
+.article h2 {
+  margin-top: 2em;
+  font-family: var(--font-serif);
+  font-size: 1.875rem;
+  line-height: 1.2;
+  color: var(--color-ink);
+}
+.article ul {
+  list-style: none;
+  padding: 0;
+}
+.article li {
+  position: relative;
+  padding-left: 1.5rem;
+}
+.article li + li {
+  margin-top: 0.6em;
+}
+.article li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.8em;
+  width: 0.6rem;
+  height: 1px;
+  background: var(--color-clay);
+}
+.article a {
+  color: var(--color-clay-deep);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-thickness: 1px;
+}
+.article a:hover {
+  color: var(--color-clay);
+}
+.article strong {
+  color: var(--color-ink);
+  font-weight: 600;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-clay);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
